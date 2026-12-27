@@ -1,0 +1,182 @@
+{
+  "info": {
+    "name": "CareBridge - Online Doctor Appointment API",
+    "description": "Complete Postman collection for the Spring Boot Online Doctor Appointment Booking System.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "doctorId", "value": "1" },
+    { "key": "patientId", "value": "1" },
+    { "key": "appointmentId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Auth & Users",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jordan Taylor\",\n  \"email\": \"jordan.taylor@example.com\",\n  \"password\": \"secure123\",\n  \"phone\": \"+1 (555) 890-1234\",\n  \"role\": \"PATIENT\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login (Demo Patient)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alex.morgan@carebridge.com\",\n  \"password\": \"patient123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/users"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Doctors",
+      "item": [
+        {
+          "name": "List / Filter Doctors",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/doctors?specialization=Cardiology&maxFee=250&sortBy=rating"
+          }
+        },
+        {
+          "name": "Get Specializations With Counts",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/doctors/specializations"
+          }
+        },
+        {
+          "name": "Get Doctor By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/doctors/{{doctorId}}"
+          }
+        },
+        {
+          "name": "Get Doctor Real-Time Slots",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/doctors/{{doctorId}}/slots?date=2026-12-28"
+          }
+        },
+        {
+          "name": "Create Doctor (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/doctors",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dr. Sophia Adams\",\n  \"specialization\": \"Neurology\",\n  \"experienceYears\": 10,\n  \"fee\": 195,\n  \"rating\": 4.9,\n  \"clinicName\": \"CareBridge Neuro Center\",\n  \"clinicAddress\": \"210 Harbor Ave, Suite 402\",\n  \"photoUrl\": \"https://images.unsplash.com/photo-1584432810601-6c7f27d2362b?auto=format&fit=crop&w=600&q=80\",\n  \"clinicPhotoUrl\": \"https://images.unsplash.com/photo-1519494140681-8b17d830a3e9?auto=format&fit=crop&w=900&q=80\",\n  \"bio\": \"Specialist in clinical neurology and headache medicine.\",\n  \"availableDays\": \"MON,TUE,WED,THU,FRI\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Doctor (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/doctors/{{doctorId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dr. Sarah Mitchell\",\n  \"specialization\": \"Cardiology\",\n  \"experienceYears\": 15,\n  \"fee\": 185,\n  \"rating\": 4.9,\n  \"clinicName\": \"HeartCare Medical Center\",\n  \"clinicAddress\": \"420 Lexington Ave, Suite 300, Downtown\",\n  \"photoUrl\": \"https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80\",\n  \"clinicPhotoUrl\": \"https://images.unsplash.com/photo-1519494140681-8b17d830a3e9?auto=format&fit=crop&w=900&q=80\",\n  \"bio\": \"Board-certified interventional cardiologist.\",\n  \"availableDays\": \"MON,TUE,WED,THU,FRI\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Doctor (Admin)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/doctors/{{doctorId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Appointments",
+      "item": [
+        {
+          "name": "List Appointments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/appointments?patientId={{patientId}}"
+          }
+        },
+        {
+          "name": "Book Appointment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/appointments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": 1,\n  \"doctorId\": 1,\n  \"appointmentDate\": \"2026-12-28\",\n  \"timeSlot\": \"10:30 AM\",\n  \"notes\": \"Routine blood pressure and ECG follow-up.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Appointment Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/appointments/{{appointmentId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"COMPLETED\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Reschedule Appointment",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/appointments/{{appointmentId}}/reschedule",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentDate\": \"2026-12-29\",\n  \"timeSlot\": \"02:00 PM\",\n  \"notes\": \"Moved to afternoon slot.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Cancel Appointment (Soft Delete)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/appointments/{{appointmentId}}?hard=false"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Get Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/dashboard/stats"
+          }
+        }
+      ]
+    }
+  ]
+}
