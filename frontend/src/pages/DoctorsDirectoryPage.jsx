@@ -30,7 +30,7 @@ export default function DoctorsDirectoryPage({ onQuickBook }) {
   useEffect(() => {
     api
       .getSpecializations()
-      .then((res) => setSpecializations(res))
+      .then((res) => setSpecializations(Array.isArray(res) ? res : []))
       .catch(() => {});
   }, []);
 
@@ -45,7 +45,7 @@ export default function DoctorsDirectoryPage({ onQuickBook }) {
         availableToday: availableToday ? 'true' : undefined,
         sortBy,
       })
-      .then((res) => setDoctors(res))
+      .then((res) => setDoctors(Array.isArray(res) ? res : []))
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   };

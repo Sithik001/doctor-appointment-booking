@@ -33,6 +33,12 @@ async function request(path, options = {}) {
     throw err;
   }
 
+  if (response.status !== 204 && !contentType.includes('application/json')) {
+    throw new Error(
+      'Backend API is not configured or unreachable (expected JSON response). Set VITE_API_BASE_URL to your deployed backend URL.'
+    );
+  }
+
   return data;
 }
 

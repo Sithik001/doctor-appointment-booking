@@ -35,9 +35,9 @@ export default function HomePage({ onQuickBook }) {
     setError('');
     Promise.all([api.getDoctors({ sortBy: 'rating' }), api.getSpecializations()])
       .then(([docs, specs]) => {
-        setDoctors(docs);
+        setDoctors(Array.isArray(docs) ? docs : []);
         const map = {};
-        specs.forEach((s) => {
+        (Array.isArray(specs) ? specs : []).forEach((s) => {
           map[s.name] = s.count;
         });
         setSpecCounts(map);
