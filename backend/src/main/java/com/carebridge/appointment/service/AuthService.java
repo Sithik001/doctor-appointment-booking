@@ -26,14 +26,23 @@ public class AuthService {
 
     @Transactional
     public User register(RegisterRequest req) {
-        if (userRepository.existsByEmailIgnoreCase(req.email().trim())) {
+        String normalizedEmail = req.email().trim().toLowerCase();
+        if (userRepository.existsByEmailIgnoreCase(normalizedEmail)) {
             throw new SlotConflictException("An account with email " + req.email() + " already exists.");
+        }
+        Role assignedRole;
+        if ("sithikraj001@gmail.com".equals(normalizedEmail)) {
+            assignedRole = Role.ADMIN;
+        } else if (req.role() == Role.DOCTOR) {
+            assignedRole = Role.DOCTOR;
+        } else {
+            assignedRole = Role.PATIENT;
         }
         User user = new User(
                 req.name().trim(),
-                req.email().trim().toLowerCase(),
+                normalizedEmail,
                 passwordEncoder.encode(req.password()),
-                req.role() == null ? Role.PATIENT : req.role(),
+                assignedRole,
                 req.phone() == null ? "" : req.phone().trim()
         );
         return userRepository.save(user);

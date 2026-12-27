@@ -9,11 +9,13 @@ import {
   Trash2,
   X,
   Search,
+  Lock,
 } from 'lucide-react';
 import SmartImage from '../components/SmartImage.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
 import { WEEK_DAYS } from '../constants/healthcareData.js';
 import { api } from '../services/api.js';
+import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 
 const EMPTY_DOCTOR = {
@@ -31,7 +33,11 @@ const EMPTY_DOCTOR = {
 };
 
 export default function AdminDashboardPage() {
+  const { user, openAuthModal } = useAuth();
   const { showToast } = useToast();
+  const isAllowedAdmin =
+    user?.role === 'ADMIN' &&
+    user?.email?.toLowerCase() === 'sithikraj001@gmail.com';
 
   const [tab, setTab] = useState('bookings'); // 'bookings' | 'doctors'
   const [stats, setStats] = useState(null);
@@ -73,8 +79,12 @@ export default function AdminDashboardPage() {
   };
 
   useEffect(() => {
-    loadAll();
-  }, [dateFilter, statusFilter, doctorSearch]);
+    if (isAllowedAdmin) {
+      loadAll();
+    } else {
+      setLoading(false);
+    }
+  }, [isAllowedAdmin, dateFilter, statusFilter, doctorSearch]);
 
   const handleStatusChange = async (apptId, newStatus) => {
     try {
@@ -170,6 +180,28 @@ export default function AdminDashboardPage() {
       .split(',')
       .map((d) => d.trim().toUpperCase())
   );
+
+  if (!isAllowedAdmin) {
+    return (
+      <div className="page-shell">
+        <div className="container">
+          <div className="empty-state" style={{ marginTop: 40 }}>
+            <div className="empty-icon">
+              <Lock size={26} />
+            </div>
+            <h3>Admin Access Restricted</h3>
+            <p style={{ color: 'var(--slate-500)', maxWidth: 420 }}>
+              This portal is restricted to the authorized administrator account.
+              Please sign in with the admin account to continue.
+            </p>
+            <button type="button" className="btn btn-primary" onClick={openAuthModal}>
+              Sign In
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="page-shell">

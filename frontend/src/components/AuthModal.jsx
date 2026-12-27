@@ -110,15 +110,6 @@ export default function AuthModal() {
                 <UserCheck size={15} color="#0D9488" />
                 Demo Patient
               </button>
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                disabled={loading}
-                onClick={() => quickLogin('admin@carebridge.com', 'admin123')}
-              >
-                <ShieldCheck size={15} color="#0D9488" />
-                Demo Admin
-              </button>
             </div>
           </div>
 
@@ -171,7 +162,6 @@ export default function AuthModal() {
                     onChange={(e) => setForm({ ...form, role: e.target.value })}
                   >
                     <option value="PATIENT">Patient</option>
-                    <option value="ADMIN">Admin</option>
                     <option value="DOCTOR">Doctor</option>
                   </select>
                 </div>

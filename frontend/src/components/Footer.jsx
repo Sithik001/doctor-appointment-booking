@@ -1,8 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Stethoscope, Phone, Mail, MapPin, ShieldCheck } from 'lucide-react';
+import { useAuth } from '../context/AuthContext.jsx';
 
 export default function Footer() {
+  const { user } = useAuth();
+  const isAllowedAdmin =
+    user?.role === 'ADMIN' &&
+    user?.email?.toLowerCase() === 'sithikraj001@gmail.com';
   return (
     <footer className="footer">
       <div className="container">
@@ -41,7 +46,7 @@ export default function Footer() {
               <Link to="/">Home</Link>
               <Link to="/doctors">Find a Doctor</Link>
               <Link to="/appointments">My Appointments</Link>
-              <Link to="/admin">Admin Portal</Link>
+              {isAllowedAdmin && <Link to="/admin">Admin Portal</Link>}
             </div>
           </div>
 

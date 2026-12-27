@@ -44,13 +44,6 @@ public class DataSeeder implements CommandLineRunner {
                     Role.PATIENT,
                     "+1 (555) 234-8890"
             );
-            User admin = new User(
-                    "Elena Vance (Admin)",
-                    "admin@carebridge.com",
-                    passwordEncoder.encode("admin123"),
-                    Role.ADMIN,
-                    "+1 (555) 900-1122"
-            );
             User doctorUser = new User(
                     "Dr. Sarah Mitchell",
                     "sarah.mitchell@carebridge.com",
@@ -58,8 +51,19 @@ public class DataSeeder implements CommandLineRunner {
                     Role.DOCTOR,
                     "+1 (555) 412-7788"
             );
-            userRepository.saveAll(List.of(patient, admin, doctorUser));
-            log.info("Seeded {} initial users.", 3);
+            List<User> seedUsers = new java.util.ArrayList<>(List.of(patient, doctorUser));
+            String adminPass = System.getenv("ADMIN_PASSWORD");
+            if (adminPass != null && !adminPass.isBlank()) {
+                seedUsers.add(new User(
+                        "Sithik (Admin)",
+                        "sithikraj001@gmail.com",
+                        passwordEncoder.encode(adminPass),
+                        Role.ADMIN,
+                        ""
+                ));
+            }
+            userRepository.saveAll(seedUsers);
+            log.info("Seeded {} initial users.", seedUsers.size());
         }
 
         if (doctorRepository.count() == 0) {

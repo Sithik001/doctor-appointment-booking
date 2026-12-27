@@ -15,6 +15,9 @@ import { useAuth } from '../context/AuthContext.jsx';
 export default function Navbar() {
   const { user, openAuthModal } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
+  const isAllowedAdmin =
+    user?.role === 'ADMIN' &&
+    user?.email?.toLowerCase() === 'sithikraj001@gmail.com';
 
   const initials = (user?.name || 'Guest')
     .split(' ')
@@ -58,13 +61,15 @@ export default function Navbar() {
           >
             <CalendarDays size={16} /> My Appointments
           </NavLink>
-          <NavLink
-            to="/admin"
-            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-            onClick={() => setMenuOpen(false)}
-          >
-            <LayoutDashboard size={16} /> Admin Portal
-          </NavLink>
+          {isAllowedAdmin && (
+            <NavLink
+              to="/admin"
+              className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+              onClick={() => setMenuOpen(false)}
+            >
+              <LayoutDashboard size={16} /> Admin Portal
+            </NavLink>
+          )}
         </nav>
 
         <div className="nav-actions">
