@@ -390,6 +390,13 @@ export default function AdminDashboardPage() {
                           >
                             {a.patient?.email}
                           </div>
+                          {a.patient?.phone && (
+                            <div
+                              style={{ fontSize: '0.78rem', color: 'var(--teal-700)', fontWeight: 500 }}
+                            >
+                              {a.patient.phone}
+                            </div>
+                          )}
                         </td>
                         <td>
                           <div className="table-doctor-cell">

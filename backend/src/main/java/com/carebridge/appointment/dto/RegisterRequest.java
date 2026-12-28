@@ -3,6 +3,7 @@ package com.carebridge.appointment.dto;
 import com.carebridge.appointment.model.Role;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public record RegisterRequest(
@@ -18,7 +19,8 @@ public record RegisterRequest(
         @Size(min = 6, message = "Password must be at least 6 characters")
         String password,
 
-        @Size(max = 30)
+        @NotBlank(message = "Phone number is required")
+        @Pattern(regexp = "^[0-9]{10,15}$", message = "Phone number must be at least 10 digits (numbers only)")
         String phone,
 
         Role role

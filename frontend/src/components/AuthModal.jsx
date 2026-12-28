@@ -22,6 +22,14 @@ export default function AuthModal() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (mode === 'register' && !/^\d{10,}$/.test(form.phone)) {
+      showToast(
+        'Phone number must be at least 10 digits (numbers only).',
+        'error',
+        'Invalid Phone Number'
+      );
+      return;
+    }
     setLoading(true);
     try {
       const account =
@@ -97,12 +105,21 @@ export default function AuthModal() {
                   />
                 </div>
                 <div className="form-field">
-                  <label>Phone</label>
+                  <label>Phone (min 10 digits)</label>
                   <input
+                    type="tel"
+                    inputMode="numeric"
                     className="input"
-                    placeholder="+1 (555) 123-4567"
+                    required
+                    minLength={10}
+                    maxLength={15}
+                    pattern="[0-9]{10,}"
+                    title="Enter at least 10 digits (numbers only)"
+                    placeholder="9876543210"
                     value={form.phone}
-                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    onChange={(e) =>
+                      setForm({ ...form, phone: e.target.value.replace(/\D/g, '') })
+                    }
                   />
                 </div>
                 <div className="form-field">
