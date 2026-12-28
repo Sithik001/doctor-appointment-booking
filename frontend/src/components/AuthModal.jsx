@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, ShieldCheck, UserCheck, LogIn, UserPlus } from 'lucide-react';
+import { X, LogIn, UserPlus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { api } from '../services/api.js';
@@ -38,20 +38,6 @@ export default function AuthModal() {
     }
   };
 
-  const quickLogin = async (email, password) => {
-    setLoading(true);
-    try {
-      const account = await api.login({ email, password });
-      setActiveUser(account);
-      showToast(`Switched to ${account.name} (${account.role}).`, 'success', 'Account Active');
-      closeAuthModal();
-    } catch (err) {
-      showToast(err.message, 'error', 'Login Failed');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
     <div
       className="overlay-backdrop"
@@ -78,41 +64,6 @@ export default function AuthModal() {
         </div>
 
         <div className="panel-body">
-          {/* One-click demo switcher */}
-          <div
-            style={{
-              background: 'var(--teal-50)',
-              border: '1px solid var(--teal-200)',
-              borderRadius: 12,
-              padding: 14,
-              marginBottom: 18,
-            }}
-          >
-            <div
-              style={{
-                fontSize: '0.78rem',
-                fontWeight: 700,
-                color: 'var(--teal-800)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.05em',
-                marginBottom: 10,
-              }}
-            >
-              Quick Demo Access
-            </div>
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                disabled={loading}
-                onClick={() => quickLogin('alex.morgan@carebridge.com', 'patient123')}
-              >
-                <UserCheck size={15} color="#0D9488" />
-                Demo Patient
-              </button>
-            </div>
-          </div>
-
           <div className="tabs" style={{ width: '100%', justifyContent: 'stretch' }}>
             <button
               type="button"
