@@ -66,6 +66,13 @@ public class AppointmentService {
                 .orElseThrow(() -> new ResourceNotFoundException("Patient not found with id: " + req.patientId()));
         Doctor doctor = doctorService.getDoctorById(req.doctorId());
 
+        if (appointmentRepository.existsByPatientIdAndDoctorIdAndAppointmentDateAndStatusNot(
+                patient.getId(), doctor.getId(), req.appointmentDate(), AppointmentStatus.CANCELLED)) {
+            throw new SlotConflictException(
+                    "You have already booked " + doctor.getName() + " on " + req.appointmentDate() + ". Only one booking per day is allowed for the same doctor."
+            );
+        }
+
         String normalizedSlot = req.timeSlot().trim().toUpperCase();
         validateDayAndSlotAvailability(doctor, req.appointmentDate(), normalizedSlot, null);
 
@@ -107,6 +114,13 @@ public class AppointmentService {
         Appointment appointment = getById(id);
         if (appointment.getStatus() == AppointmentStatus.COMPLETED) {
             throw new BadRequestException("Completed appointments cannot be rescheduled.");
+        }
+
+        if (appointmentRepository.existsByPatientIdAndDoctorIdAndAppointmentDateAndStatusNotAndIdNot(
+                appointment.getPatient().getId(), appointment.getDoctor().getId(), req.appointmentDate(), AppointmentStatus.CANCELLED, appointment.getId())) {
+            throw new SlotConflictException(
+                    "You have already booked " + appointment.getDoctor().getName() + " on " + req.appointmentDate() + ". Only one booking per day is allowed for the same doctor."
+            );
         }
 
         String normalizedSlot = req.timeSlot().trim().toUpperCase();
