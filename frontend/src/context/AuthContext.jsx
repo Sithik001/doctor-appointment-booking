@@ -1,5 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
-import { api } from '../services/api.js';
+import React, { createContext, useContext, useState } from 'react';
 
 const AuthContext = createContext(null);
 
@@ -15,25 +14,6 @@ export function AuthProvider({ children }) {
     }
   });
   const [authModalOpen, setAuthModalOpen] = useState(false);
-
-  useEffect(() => {
-    // Auto-select seeded demo patient on first visit so Patient Dashboard works immediately
-    if (!user) {
-      api
-        .getUsers()
-        .then((users) => {
-          const demoPatient =
-            users.find((u) => u.role === 'PATIENT') || users[0];
-          if (demoPatient) {
-            setUser(demoPatient);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(demoPatient));
-          }
-        })
-        .catch(() => {
-          // Backend might not be running yet; user can sign in once it is up
-        });
-    }
-  }, [user]);
 
   const setActiveUser = (u) => {
     setUser(u);

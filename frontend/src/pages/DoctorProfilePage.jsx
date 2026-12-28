@@ -9,6 +9,7 @@ import {
   CalendarCheck2,
   ShieldCheck,
   CheckCircle2,
+  Lock,
 } from 'lucide-react';
 import SmartImage from '../components/SmartImage.jsx';
 import DateSlotPicker, {
@@ -350,6 +351,37 @@ export default function DoctorProfilePage() {
               </div>
             )}
 
+            {!user ? (
+              <div
+                style={{
+                  background: 'var(--bg-page)',
+                  border: '1px dashed var(--slate-300)',
+                  borderRadius: 14,
+                  padding: '28px 20px',
+                  textAlign: 'center',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: 12,
+                }}
+              >
+                <div className="empty-icon" style={{ width: 48, height: 48 }}>
+                  <Lock size={22} />
+                </div>
+                <h3 style={{ fontSize: '1.05rem' }}>Sign In to Book</h3>
+                <p style={{ fontSize: '0.86rem', color: 'var(--slate-500)', maxWidth: 300 }}>
+                  Only signed-in users can book an appointment with {doctor.name}.
+                </p>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  style={{ width: '100%' }}
+                  onClick={openAuthModal}
+                >
+                  Sign In / Register
+                </button>
+              </div>
+            ) : (
             <form
               onSubmit={handleBook}
               style={{ display: 'flex', flexDirection: 'column', gap: 18 }}
@@ -425,6 +457,7 @@ export default function DoctorProfilePage() {
                 {submitting ? 'Confirming...' : 'Confirm Appointment'}
               </button>
             </form>
+            )}
           </div>
         </div>
       </div>
